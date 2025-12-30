@@ -1,0 +1,27 @@
+<odoo>
+    <menuitem id="library_root_menu" name="Bibliothèque" sequence="10"/>
+
+    <menuitem id="library_books_menu"
+              name="Livres"
+              parent="library_root_menu"
+              action="book_action"
+              sequence="1"/>
+
+    <menuitem id="library_members_menu"
+              name="Membres"
+              parent="library_root_menu"
+              action="action_library_members"
+              sequence="2"/>
+
+    <menuitem id="library_borrow_menu"
+              name="Emprunts"
+              parent="library_root_menu"
+              action="borrow_action"
+              sequence="3"/>
+
+    <menuitem id="library_categories_menu"
+              name="Catégories"
+              parent="library_root_menu"
+              action="action_category"
+              sequence="4"/>
+</odoo>

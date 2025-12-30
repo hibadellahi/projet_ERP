@@ -1,0 +1,46 @@
+<odoo>
+    <record id="borrow_list" model="ir.ui.view">
+        <field name="name">library.borrow.list</field>
+        <field name="model">library.borrow</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="book_id"/>
+                <field name="member_id"/>
+                <field name="borrow_date"/>
+                <field name="return_date_planned"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+    <record id="borrow_form" model="ir.ui.view">
+        <field name="name">library.borrow.form</field>
+        <field name="model">library.borrow</field>
+        <field name="arch" type="xml">
+            <form string="Emprunt">
+                <sheet>
+                    <group>
+                        <field name="book_id"/>
+                        <field name="member_id"/>
+                        <field name="borrow_date"/>
+                        <field name="return_date_planned"/>
+                        <field name="return_date"/>
+                        <field name="state"/>
+                    </group>
+
+                    <footer>
+                        <button name="action_return"
+                                type="object"
+                                string="Retourner"
+                                class="btn-primary"
+                                invisible="state != 'ongoing'"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="borrow_action" model="ir.actions.act_window">
+        <field name="name">Emprunts</field>
+        <field name="res_model">library.borrow</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>
